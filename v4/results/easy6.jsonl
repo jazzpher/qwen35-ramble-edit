@@ -1,0 +1,6 @@
+{"idx": 1, "question": "What is 3 + 4?", "gold": 7}
+{"idx": 2, "question": "Lily has 5 apples and buys 3 more. How many apples does she have?", "gold": 8}
+{"idx": 3, "question": "A pen costs $2. How much do 6 pens cost?", "gold": 12}
+{"idx": 4, "question": "There are 10 birds on a wire. 4 fly away. How many are left?", "gold": 6}
+{"idx": 5, "question": "What is 12 divided by 4?", "gold": 3}
+{"idx": 6, "question": "Tom is 9 years old. His sister is 2 years younger. How old is his sister?", "gold": 7}

@@ -1,0 +1,22 @@
+{
+ "layers": [
+  15,
+  19
+ ],
+ "15": {
+  "rank1_energy": 0.9999945163726807,
+  "alpha_median": 6.0004,
+  "alpha_std": 0.00176,
+  "n_cols": 64,
+  "relative_weight_change": 0.10636,
+  "overlap_with_top64_by_abs_uW": 31
+ },
+ "19": {
+  "rank1_energy": 0.9999914765357971,
+  "alpha_median": 6.0001,
+  "alpha_std": 0.00204,
+  "n_cols": 64,
+  "relative_weight_change": 0.08106,
+  "overlap_with_top64_by_abs_uW": 18
+ }
+}

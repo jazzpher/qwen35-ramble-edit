@@ -1,0 +1,18 @@
+{
+ "n": 12,
+ "correct": 0.25,
+ "completed_correct": 0.083,
+ "hit_cap": 0.917,
+ "kept_going": 0.667,
+ "loop_rate": 0.333,
+ "closed_thinking": 0.083,
+ "mean_tokens": 5586,
+ "tokens_of_correct": [
+  1029,
+  6000,
+  6000
+ ],
+ "label": "base6000",
+ "cap": 6000,
+ "minutes": 29.7
+}

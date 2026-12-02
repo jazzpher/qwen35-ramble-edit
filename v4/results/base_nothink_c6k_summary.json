@@ -1,0 +1,27 @@
+{
+ "n": 22,
+ "correct": 0.545,
+ "completed_correct": 0.545,
+ "hit_cap": 0.136,
+ "kept_going": 0.0,
+ "loop_rate": 0.0,
+ "closed_thinking": 1.0,
+ "mean_tokens": 1485,
+ "tokens_of_correct": [
+  882,
+  381,
+  336,
+  283,
+  354,
+  260,
+  280,
+  2548,
+  362,
+  468,
+  687,
+  300
+ ],
+ "label": "base_nothink_c6k",
+ "cap": 6000,
+ "minutes": 11.2
+}

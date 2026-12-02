@@ -1,0 +1,19 @@
+{
+ "n": 6,
+ "correct": 0.667,
+ "completed_correct": 0.667,
+ "hit_cap": 0.333,
+ "kept_going": 0.0,
+ "loop_rate": 0.0,
+ "closed_thinking": 1.0,
+ "mean_tokens": 154,
+ "tokens_of_correct": [
+  87,
+  64,
+  102,
+  70
+ ],
+ "label": "b1.0_easy",
+ "cap": 300,
+ "minutes": 0.3
+}

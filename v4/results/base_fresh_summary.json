@@ -1,0 +1,17 @@
+{
+ "n": 18,
+ "correct": 0.111,
+ "completed_correct": 0.111,
+ "hit_cap": 0.889,
+ "kept_going": 0.611,
+ "loop_rate": 0.389,
+ "closed_thinking": 0.111,
+ "mean_tokens": 5737,
+ "tokens_of_correct": [
+  1610,
+  5649
+ ],
+ "label": "base_fresh",
+ "cap": 6000,
+ "minutes": 38.4
+}

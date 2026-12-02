@@ -1,0 +1,22 @@
+{
+ "n": 22,
+ "correct": 0.318,
+ "completed_correct": 0.318,
+ "hit_cap": 0.591,
+ "kept_going": 0.318,
+ "loop_rate": 0.273,
+ "closed_thinking": 0.682,
+ "mean_tokens": 4366,
+ "tokens_of_correct": [
+  2974,
+  857,
+  976,
+  2457,
+  3189,
+  2386,
+  1047
+ ],
+ "label": "b04_c6k",
+ "cap": 6000,
+ "minutes": 34.8
+}
