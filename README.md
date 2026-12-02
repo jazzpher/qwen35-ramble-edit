@@ -1,5 +1,11 @@
 # qwen35-ramble-edit
 
+> **v4 (2026): the direction edit does not fix the rambling — see [`v4/README.md`](v4/README.md).**
+> 21/22 base runs never close their thinking block, 14/22 never emit a `\boxed{}`, and no
+> direction in weight space changes that. What does is scaling the `</think>` row of the tied
+> unembedding by 1.65: 3/22 → 12/22 correct on GSM8K, replicated on a fresh set (5/40 → 21/40
+> pooled). The whole edit is 1024 numbers; `v4/scripts/patch_think_row.py` applies it in a second.
+
 Removing the "keep talking" direction from **Qwen3.5-0.8B** by editing weights directly (no training), following the idea in Astra's video (https://youtu.be/1s59NzMI5m0) and their published edit (`RikiyaT/Qwen3.5-0.8B-weight-space-programming`).
 
 The edit is rank-1 on 64 output columns of `mlp.down_proj` in layers 15 and 19 (131,072 weights, ~0.016% of the model):

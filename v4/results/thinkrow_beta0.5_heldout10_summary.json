@@ -1,0 +1,18 @@
+{
+ "n": 10,
+ "correct": 0.3,
+ "completed_correct": 0.3,
+ "hit_cap": 0.3,
+ "kept_going": 0.0,
+ "loop_rate": 0.1,
+ "closed_thinking": 0.9,
+ "mean_tokens": 2632,
+ "tokens_of_correct": [
+  381,
+  5646,
+  479
+ ],
+ "label": "b0.5_hold10",
+ "cap": 6000,
+ "minutes": 14.7
+}

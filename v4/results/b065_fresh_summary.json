@@ -1,0 +1,24 @@
+{
+ "n": 18,
+ "correct": 0.5,
+ "completed_correct": 0.5,
+ "hit_cap": 0.278,
+ "kept_going": 0.0,
+ "loop_rate": 0.222,
+ "closed_thinking": 1.0,
+ "mean_tokens": 2193,
+ "tokens_of_correct": [
+  561,
+  1282,
+  473,
+  363,
+  767,
+  293,
+  877,
+  323,
+  1574
+ ],
+ "label": "b065_fresh",
+ "cap": 6000,
+ "minutes": 14.5
+}

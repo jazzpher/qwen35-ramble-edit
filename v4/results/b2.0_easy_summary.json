@@ -1,0 +1,14 @@
+{
+ "n": 6,
+ "correct": 0.0,
+ "completed_correct": 0.0,
+ "hit_cap": 1.0,
+ "kept_going": 0.0,
+ "loop_rate": 0.0,
+ "closed_thinking": 1.0,
+ "mean_tokens": 300,
+ "tokens_of_correct": [],
+ "label": "b2.0_easy",
+ "cap": 300,
+ "minutes": 0.5
+}
