@@ -1,0 +1,17 @@
+{
+ "n": 22,
+ "correct": 0.091,
+ "completed_correct": 0.091,
+ "hit_cap": 0.591,
+ "kept_going": 0.0,
+ "loop_rate": 0.5,
+ "closed_thinking": 1.0,
+ "mean_tokens": 4103,
+ "tokens_of_correct": [
+  297,
+  816
+ ],
+ "label": "b065rp_c6k",
+ "cap": 6000,
+ "minutes": 32.5
+}

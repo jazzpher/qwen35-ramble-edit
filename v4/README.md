@@ -1,9 +1,10 @@
 # Qwen3.5-0.8B rambling: the weights can't fix it, but this does
 
-Follow-up to v1/v2. I built the weight edit, measured it, and it does not work — and the reason it
-cannot work turned out to be the interesting part. **The model does not ramble because it is
-uncertain. It rambles because it never closes its thinking block.** No direction in weight space
-changes that. Turning the thinking channel off does.
+You asked for a weight edit like Astra's, to make `jazzpher/qwen35-ramble-edit` stop rambling.
+I built it, measured it, and it does not work — and the reason it cannot work turned out to be the
+interesting part. **The model does not ramble because it is uncertain. It rambles because it never
+closes its thinking block.** No direction in weight space changes that. Turning the thinking
+channel off does.
 
 On 22 GSM8K problems, with the repo's own sampler and a 6,000-token cap:
 
@@ -135,6 +136,28 @@ Direction cosines, recomputed over all 24 layers:
 | repeated-8-gram tokens vs pre-answer (`rep`) | **+0.46** | **+0.50** |
 | all post-answer tokens vs pre-answer (`post`) | +0.15 | +0.13 |
 | re-check discourse openers vs pre-answer (`disc`) | −0.01 | +0.03 |
+
+## Residual failure — the edit has its own bug
+
+3 of 22 runs at β=0.65 degenerate into repeating `</think>`, up to **3,479 consecutive copies**. It
+is an artifact of the edit, not the original pathology: the boosted row becomes the most attractive
+token, so once the model is in the answer channel with nothing left to say, it emits it forever.
+
+I tried to clean that up in the sampler. It does not work:
+
+| config | correct | hit cap | degenerate `</think>` loops |
+|---|---|---|---|
+| base | 3/12 | 11/12 | 0 |
+| `</think>` ×1.65 | **12/22** | 4/22 | 3 |
+| `</think>` ×1.65 + `repeat_penalty 1.12` | **2/22** | 13/22 | 11 |
+| `enable_thinking=False` | **12/22** | 3/22 | 0 |
+
+`repeat_penalty` fixes the loop case by case and destroys the rest — repeated numbers are legitimate
+in arithmetic, so penalising them breaks the answers. Rejected.
+
+**`enable_thinking=False` is strictly better**: same 12/22, fewer cap hits, zero degenerate runs.
+Use the weight edit only where the template cannot be changed, and expect ~14% degenerate runs when
+you do.
 
 ## What this does not do
 
