@@ -1,0 +1,21 @@
+{
+ "date_understanding": {
+  "n": 6,
+  "hit_cap": 0.67,
+  "closed_thinking": 1.0,
+  "restarts": 581.83,
+  "mean_tokens": 2209,
+  "correct": 0.17
+ },
+ "logical_deduction_three_objects": {
+  "n": 6,
+  "hit_cap": 0.0,
+  "closed_thinking": 1.0,
+  "restarts": 1.17,
+  "mean_tokens": 752,
+  "correct": 0.5
+ },
+ "label": "b065_p3k_sbs",
+ "cap": 3000,
+ "note": "12 items only (date+logic); navigate dropped"
+}

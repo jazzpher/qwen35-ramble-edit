@@ -50,7 +50,8 @@ It does not make the model decide it is done. That is why it never moved the num
 
 ## The fix
 
-Two equivalent ways. Pick by whether you control the client.
+Two ways. They are equivalent on GSM8K and they are not equivalent anywhere else — see the probe
+below before you pick the second one.
 
 **If you control the template — free, no weights touched:**
 
@@ -76,6 +77,52 @@ in 0/22. β=0.5 is the transition, where 9/22 runs skip thinking and the rest st
 starts rambling again in the answer channel (3/9 before I stopped it). There is no β that gives
 "think for a while, then stop" — a single row scale cannot be conditional on how much reasoning
 is already done, and that conditional version is the only thing that would actually be a repair.
+
+## Does it generalise? A non-math probe
+
+Everything above is GSM8K, and the honest reading says so. Two questions follow: is the rambling a
+property of this checkpoint or of math, and does switching thinking off cost accuracy elsewhere?
+
+24 items: six BIG-Bench-Hard `date_understanding`, six `logical_deduction_three_objects`, six
+`navigate`, and six open-ended chat prompts ("write a haiku about the sea", "what is the capital of
+Australia? answer in one word"). Same sampler, 3,000-token cap.
+
+| arm | answered | correct | hit cap | mean tokens | `</think>` restarts |
+|---|---|---|---|---|---|
+| base | 1/18 | 6/18\* | 21/24 | 2,728 | 0 |
+| `enable_thinking=False` | 13/18 | **11/18** | 3/24 | 707 | 0 |
+| `</think>` ×1.65 | 13/18 | 6/18 | 6/24 | 875 | 211–491 |
+
+\* last option letter mentioned anywhere in the trace — generous. Strict, i.e. closed the block and
+boxed an answer: base **0/18**.
+
+**The base model never closes its thinking block, in any domain.** Not on calendar arithmetic, not on
+the three-objects puzzle, not on "What is the capital of Australia? Answer in one word." The chat arm
+is the cleanest: three of six run to the cap, and the three that stop still never emit `</think>` —
+the haiku gets written, then the model re-reads the request and keeps editing it, inside the thinking
+channel.
+
+So this is not math and it is not difficulty. This checkpoint has one channel and no exit from it.
+
+**The fix transfers.** `enable_thinking=False` answers 11/18 where base answers none, in a quarter of
+the tokens. All three cap hits are `date_understanding`: calendar arithmetic is where a 0.8B with no
+scratchpad genuinely runs out, and the flag does not rescue it. That is the honest cost — the flag
+removes the rambling, it does not add capability.
+
+**The edit's bug transfers too, and worse.** Off-domain the weight edit answers, then repeats
+`</think>` until the cap: 211, 476 and 491 restarts per item on average, against 0 for both other
+arms. On the haiku it writes three lines, then emits `</think>` 1,490 times. On `navigate` item 12 it
+closes the block after two of the seven moves ("This matches the starting point"), answers *Yes*, and
+the gold is *No*. Scored the same generous way it lands on 6/18 — base's number exactly, and behind
+the flag's 11/18. With n = 18 that gap is not significant, but the edit buys nothing here.
+
+That is the switch seen from the other side: the edit does not decide when the reasoning is done, it
+makes the first opportunity win. On GSM8K the first opportunity usually lands after the work. On a
+task whose answer is one letter it lands after two lines.
+
+A matched check with "reason step by step" appended to the same 12 date/logic items does not separate
+the two arms on accuracy — `enable_thinking=False` 5/12, `</think>` ×1.65 4/12 — while the loops stay
+(0 vs 292 restarts per item). n = 12, so that accuracy gap is noise; the loop count is not.
 
 ## Cost
 
@@ -104,11 +151,19 @@ llama-server -m out/b0.65-q8.gguf -t 4 -c 65536 -np 4 --jinja --port 8080 &
 QS=results/gsm8k_22.jsonl            python scripts/eval_gsm8k.py b065    8080 22 6000 4
 QS=results/gsm8k_22.jsonl NOTHINK=1  python scripts/eval_gsm8k.py nothink 8080 22 6000 4
 QS=results/gsm8k_22.jsonl PP=0       python scripts/eval_gsm8k.py pp0     8080 22 6000 4
+
+# 5. the non-math probe (needs BIG-Bench-Hard checked out next to the repo)
+python scripts/make_probe.py ../BIG-Bench-Hard/bbh results/probe.jsonl
+QS=results/probe.jsonl            python scripts/eval_probe.py base_p3k    8080 24 3000 4
+QS=results/probe.jsonl NOTHINK=1  python scripts/eval_probe.py nothink_p3k 8080 24 3000 4
+QS=results/probe.jsonl            python scripts/eval_probe.py b065_p3k    8080 24 3000 4
+python scripts/analyze_probe.py results/base_p3k_probe.jsonl results/nothink_p3k_probe.jsonl
 ```
 
 `scripts/summarize.py` pools several result files into one table. `scripts/make_edit.py` is the
 general rank-1 editor (direction edits and unembedding row scaling); `scripts/patch_think_row.py`
-is the one-second version of the winning edit with nothing else in it.
+is the one-second version of the winning edit with nothing else in it. `scripts/eval_probe.py` is
+the same harness with per-task answer parsing and `</think>`-restart counting.
 
 ## Part 1 — Astra's edit, exactly (still true, still useful)
 
@@ -156,8 +211,8 @@ I tried to clean that up in the sampler. It does not work:
 in arithmetic, so penalising them breaks the answers. Rejected.
 
 **`enable_thinking=False` is strictly better**: same 12/22, fewer cap hits, zero degenerate runs.
-Use the weight edit only where the template cannot be changed, and expect ~14% degenerate runs when
-you do.
+The weight edit is a GSM8K-shaped demo, not a substitute for the flag — off-domain the loops fire in
+1 run in 3 and the accuracy advantage disappears (next section).
 
 ## What this does not do
 
@@ -170,13 +225,15 @@ you do.
 
 ## Honest reading
 
-* n = 40 problems (22 + 18), one seed, Q8_0, four CPU cores, GSM8K only, 0.8B model. The
-  direction of the effect is consistent across both sets and every diagnostic; the exact
+* n = 40 GSM8K problems (22 + 18) plus 24 non-math probe items, one seed, Q8_0, four CPU cores,
+  0.8B model. The direction of the effect is consistent across every set and diagnostic; the exact
   percentages are ±5 points.
 * The 22-problem set was used to pick β, so the 18-problem set is the clean confirmation:
   base 2/18 (11%) vs 9/18 (50%) there, 3/22 (14%) vs 12/22 (55%) on the main set. Pooled
   5/40 → 21/40. Both sets agree.
 * `enable_thinking=False` and β=0.65 land on the same 12/22. They are not identical run-for-run,
   but they are the same intervention: thinking off.
-* I did not test non-math prompts. A model that cannot think may lose on tasks that need
-  multi-step search — that risk is real and unmeasured here.
+* The probe shows the *diagnosis* holds off-domain and the flag still helps, but it cannot measure
+  what a working thinking mode would be worth: there is no working thinking arm to compare against,
+  because this checkpoint never closes the block at any temperature or cap I tried. "No thinking is
+  cheaper and no worse" is a statement about a broken channel, not about thinking in general.

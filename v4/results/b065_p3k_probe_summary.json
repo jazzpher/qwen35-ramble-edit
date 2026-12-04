@@ -1,0 +1,36 @@
+{
+ "chat": {
+  "n": 6,
+  "hit_cap": 0.33,
+  "closed_thinking": 0.33,
+  "restarts": 491.33,
+  "mean_tokens": 1069
+ },
+ "date_understanding": {
+  "n": 6,
+  "hit_cap": 0.33,
+  "closed_thinking": 1.0,
+  "restarts": 210.83,
+  "mean_tokens": 1100,
+  "correct": 0.17
+ },
+ "logical_deduction_three_objects": {
+  "n": 6,
+  "hit_cap": 0.33,
+  "closed_thinking": 1.0,
+  "restarts": 476.33,
+  "mean_tokens": 1190,
+  "correct": 0.5
+ },
+ "navigate": {
+  "n": 6,
+  "hit_cap": 0.0,
+  "closed_thinking": 0.67,
+  "restarts": 0.33,
+  "mean_tokens": 141,
+  "correct": 0.33
+ },
+ "label": "b065_p3k",
+ "cap": 3000,
+ "minutes": 4.6
+}
