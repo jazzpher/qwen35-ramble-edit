@@ -87,7 +87,7 @@ property of this checkpoint or of math, and does switching thinking off cost acc
 `navigate`, and six open-ended chat prompts ("write a haiku about the sea", "what is the capital of
 Australia? answer in one word"). Same sampler, 3,000-token cap.
 
-| arm | answered | correct | hit cap | mean tokens | `</think>` restarts |
+| arm | answered | correct (lenient) | hit cap | mean tokens | `</think>` restarts |
 |---|---|---|---|---|---|
 | base | 1/18 | 6/18\* | 21/24 | 2,728 | 0 |
 | `enable_thinking=False` | 13/18 | **11/18** | 3/24 | 707 | 0 |
