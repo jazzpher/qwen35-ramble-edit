@@ -1,0 +1,29 @@
+{
+ "date_understanding": {
+  "n": 6,
+  "hit_cap": 0.5,
+  "closed_thinking": 0.0,
+  "restarts": 0.0,
+  "mean_tokens": 1703,
+  "correct": 0.17
+ },
+ "logical_deduction_three_objects": {
+  "n": 6,
+  "hit_cap": 0.0,
+  "closed_thinking": 0.0,
+  "restarts": 0.0,
+  "mean_tokens": 1162,
+  "correct": 0.67
+ },
+ "navigate": {
+  "n": 6,
+  "hit_cap": 0.0,
+  "closed_thinking": 0.0,
+  "restarts": 0.0,
+  "mean_tokens": 342,
+  "correct": 0.83
+ },
+ "label": "nothink_p3k_sbs",
+ "cap": 3000,
+ "minutes": 6.0
+}
