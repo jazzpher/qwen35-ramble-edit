@@ -1,0 +1,387 @@
+{
+ "port": "8080",
+ "cap": 2048,
+ "runs": [
+  {
+   "think": false,
+   "prompt": 0,
+   "turns": [
+    {
+     "reasoning": "",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\":\"Manila\"}"
+       },
+       "id": "FnZDJb86CiNisDCUoDFN2Dr7qGrQqt77"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 27,
+     "sec": 0.8
+    },
+    {
+     "reasoning": "",
+     "content": "The weather is 31 degrees Celsius and humid in Manila.",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 14,
+     "sec": 0.5
+    }
+   ],
+   "total_tokens": 41,
+   "n_turns": 2,
+   "final": "The weather is 31 degrees Celsius and humid in Manila.",
+   "all_stopped": true
+  },
+  {
+   "think": false,
+   "prompt": 1,
+   "turns": [
+    {
+     "reasoning": "",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":847,\"b\":1295}"
+       },
+       "id": "DyTuf83YKEm0uVlzpuZU3dZHwsz8lY2T"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 40,
+     "sec": 1.2
+    },
+    {
+     "reasoning": "",
+     "content": "The result is 2142.",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 10,
+     "sec": 0.4
+    }
+   ],
+   "total_tokens": 50,
+   "n_turns": 2,
+   "final": "The result is 2142.",
+   "all_stopped": true
+  },
+  {
+   "think": false,
+   "prompt": 2,
+   "turns": [
+    {
+     "reasoning": "",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\":\"Tokyo\"}"
+       },
+       "id": "KvcAg9LoMgEtnPQTHacTZFjCEJ4ho3L4"
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\":\"Manila\"}"
+       },
+       "id": "ncl60AQCM0WBhzHnRjsspjnvtYIgdkOM"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 54,
+     "sec": 1.5
+    },
+    {
+     "reasoning": "",
+     "content": "Tokyo is 18\u00b0C (64.4\u00b0F) and Manila is 31\u00b0C (89.8\u00b0F). Therefore, **Manila is warmer** than Tokyo.",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 40,
+     "sec": 1.2
+    }
+   ],
+   "total_tokens": 94,
+   "n_turns": 2,
+   "final": "Tokyo is 18\u00b0C (64.4\u00b0F) and Manila is 31\u00b0C (89.8\u00b0F). Therefore, **Manila is warmer** than Tokyo.",
+   "all_stopped": true
+  },
+  {
+   "think": false,
+   "prompt": 3,
+   "turns": [
+    {
+     "reasoning": "",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":12,\"b\":30}"
+       },
+       "id": "i5sgSEx5Pjhk3x0e1vKA4HyLncqfpKlP"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 37,
+     "sec": 1.1
+    },
+    {
+     "reasoning": "",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":42,\"b\":47}"
+       },
+       "id": "MRJYr87s4snSmiCDge2eQK1vK0WwX96c"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 37,
+     "sec": 1.0
+    },
+    {
+     "reasoning": "",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":89,\"b\":5}"
+       },
+       "id": "kQ23yOnq1oQCSfWrWaAURQN3d6qsE49k"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 36,
+     "sec": 1.0
+    },
+    {
+     "reasoning": "",
+     "content": "The total is 94.",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 8,
+     "sec": 0.3
+    }
+   ],
+   "total_tokens": 118,
+   "n_turns": 4,
+   "final": "The total is 94.",
+   "all_stopped": true
+  },
+  {
+   "think": true,
+   "prompt": 0,
+   "turns": [
+    {
+     "reasoning": "The user is asking for the current weather in Manila and wants it to be told in exactly one sentence. I need to use the get_weather function with city \"Manila\" as the parameter.\n\nLet me call this function first.",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\":\"Manila\"}"
+       },
+       "id": "1S23rwdm7Ieo5UQoa09VhsV5k9JAAgLp"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 77,
+     "sec": 2.2
+    },
+    {
+     "reasoning": "The user is asking for the weather in Manila right now and wants to know it in one sentence. I have already retrieved the weather information: 31\u00b0C, humid. Now I need to provide this in one sentence as requested.\n\nI should not call the get_weather function again since I already have the answer from my previous tool call.\n\nWait, let me re-read the instructions. The user wants me to use the tool and then tell them in one sentence. I've already used the tool to get the weather information (31\u00b0C, humid). Now I can provide this as a one-sentence response.\n\nActually, looking at the instructions again: \"Use the tool, then tell me in one sentence.\" This means I should have used the tool first, and then provide my answer. Since I already used the tool and got the weather information, I can now provide the one-sentence answer based on that information.",
+     "content": "The current weather in Manila is 31\u00b0C with high humidity.",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 206,
+     "sec": 5.4
+    }
+   ],
+   "total_tokens": 283,
+   "n_turns": 2,
+   "final": "The current weather in Manila is 31\u00b0C with high humidity.",
+   "all_stopped": true
+  },
+  {
+   "think": true,
+   "prompt": 1,
+   "turns": [
+    {
+     "reasoning": "The user wants me to use the \"add\" tool to compute 847 + 1295 and then state the result. I need to call the add function with the two numbers 847 and 1295.\n\nLooking at the tool definition:\n- Function name: add\n- Parameters: a, b (both required, integers)\n\nI'll make one tool call with a=847 and b=1295.",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":847,\"b\":1295}"
+       },
+       "id": "DJkDkLYJT2lZ8FHM872GZKji3C3j3D0i"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 141,
+     "sec": 3.6
+    },
+    {
+     "reasoning": "The tool returned the result 2142, so I will now state the final answer.",
+     "content": "The result of 847 + 1295 is **2142**.",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 44,
+     "sec": 1.3
+    }
+   ],
+   "total_tokens": 185,
+   "n_turns": 2,
+   "final": "The result of 847 + 1295 is **2142**.",
+   "all_stopped": true
+  },
+  {
+   "think": true,
+   "prompt": 2,
+   "turns": [
+    {
+     "reasoning": "The user is asking me to find the weather in Tokyo and Manila, and then determine which one is warmer. I need to use the get_weather function for both cities.\n\nLet me call get_weather for both Tokyo and Manila.",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\":\"Tokyo\"}"
+       },
+       "id": "uced1BOslqiAO7FACsxU4L3HUh9VcpOA"
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "get_weather",
+        "arguments": "{\"city\":\"Manila\"}"
+       },
+       "id": "o6IDaQ5ZGPPTio24XNxU31CnfuYJBhhb"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 103,
+     "sec": 2.6
+    },
+    {
+     "reasoning": "The user wants to know the weather in Tokyo and Manila, and which is warmer. I have the current weather data:\n- Tokyo: 18\u00b0C, clear\n- Manila: 31\u00b0C, humid\n\nComparing the temperatures, Manila (31\u00b0C) is warmer than Tokyo (18\u00b0C). So the answer is Manila.",
+     "content": "Tokyo currently has a temperature of 18\u00b0C with clear weather conditions. Manila currently has a temperature of 31\u00b0C with humid conditions.\n\nManila is warmer than Tokyo by 13 degrees Celsius.",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 119,
+     "sec": 3.3
+    }
+   ],
+   "total_tokens": 222,
+   "n_turns": 2,
+   "final": "Tokyo currently has a temperature of 18\u00b0C with clear weather conditions. Manila currently has a temperature of 31\u00b0C with humid conditions.\n\nManila is warmer than Tokyo by 13 degrees Celsius.",
+   "all_stopped": true
+  },
+  {
+   "think": true,
+   "prompt": 3,
+   "turns": [
+    {
+     "reasoning": "The user wants me to use the \"add\" tool to compute the sum of 12 + 30 + 47 + 5. They want it done one call at a time, and then they want me to state the final total.\n\nLet me check what tools I have available:\n1. get_weather - for getting current weather for a city\n2. add - for adding two integers (one call at a time)\n\nI can use the \"add\" tool multiple times since it allows adding integers one by one.\n\nLet me start with 12 + 30 = 42\n\nThen I need to add 47 to get 89, and then add 5 to get 94.\n\nWait, let me think about this more carefully. The user said \"one call at a time\" which might mean they want each addition to be displayed or made one at a time. But the tool just shows the result of adding two numbers. Let me make the calls and then state the total.\n\nLet me start with 12 + 30 = 42",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":12,\"b\":30}"
+       },
+       "id": "c3WCi0AkPQva2qa6RScEFjFa6NMMromN"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 270,
+     "sec": 6.7
+    },
+    {
+     "reasoning": "I got the first sum (12 + 30 = 42). Now I need to add 47 and 5. Let me calculate that: 42 + 47 = 89, and then 89 + 5 = 94. But I should do this in steps as requested.\n\nStep 1: 12 + 30 = 42\nStep 2: 42 + 47 = 89\nStep 3: 89 + 5 = 94\n\nLet me continue with the next add call.",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":47,\"b\":5}"
+       },
+       "id": "2tJY0Dv4yZ78dfzJXCcAeooH7d1zx6UZ"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 165,
+     "sec": 4.5
+    },
+    {
+     "reasoning": "I've used the add tool twice, one call at a time. Now I need to state the total by adding the results together: 42 + 52 = 94. Let me use the add tool for that final calculation.\n\n",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":42,\"b\":52}"
+       },
+       "id": "ZQfJyqL8EwT4lt4ExhMFj0wgyIaXKDJN"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 88,
+     "sec": 2.4
+    },
+    {
+     "reasoning": "I have completed all the calculations and now need to state the final total. I will present the results in a clear format for the user.\n\n",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "add",
+        "arguments": "{\"a\":52,\"b\":94}"
+       },
+       "id": "B38lod327JXswDDMUNU86t2uEkrm993J"
+      }
+     ],
+     "finish": "tool_calls",
+     "tokens": 66,
+     "sec": 1.9
+    },
+    {
+     "reasoning": "I have completed all the calculations. Let me provide the final answer.\n\nThe total of 12 + 30 + 47 + 5 is 146.",
+     "content": "",
+     "tool_calls": [],
+     "finish": "stop",
+     "tokens": 39,
+     "sec": 1.3
+    }
+   ],
+   "total_tokens": 628,
+   "n_turns": 5,
+   "final": "",
+   "all_stopped": true
+  }
+ ]
+}
