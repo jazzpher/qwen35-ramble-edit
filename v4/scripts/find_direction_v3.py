@@ -23,11 +23,16 @@ usage: python find_u2.py --out u2.npz
 import argparse, json, os, re, numpy as np, torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RESULTS = os.path.join(ROOT, "v4", "results")
+MODELS = os.environ.get("MODELS", os.path.join(ROOT, "work"))
+
 ap = argparse.ArgumentParser()
-ap.add_argument("--out", default="/root/work/u2.npz")
+ap.add_argument("--out", default=os.path.join(ROOT, "work", "u2.npz"))
 ap.add_argument("--maxtok", type=int, default=1500)
-ap.add_argument("--base", default="/root/models/qwen35-0.8b")
-ap.add_argument("--data", default="/root/repo/results/base_gsm8k.jsonl")
+ap.add_argument("--base", default=os.path.join(MODELS, "base"))
+ap.add_argument("--data", default=os.path.join(RESULTS, "base_gsm8k_cap6000.jsonl"))
 ap.add_argument("--maxpos", type=int, default=300)
 a = ap.parse_args()
 torch.set_num_threads(4)
@@ -43,8 +48,9 @@ TC = getattr(m.config, "text_config", m.config)
 NL, H = TC.num_hidden_layers, TC.hidden_size
 
 rows = [json.loads(l) for l in open(a.data)]
-if os.path.exists("/root/work/extra_gen.jsonl"):
-    rows += [json.loads(l) for l in open("/root/work/extra_gen.jsonl") if l.strip()]
+p = os.path.join(ROOT, "work", "extra_gen.jsonl")
+if os.path.exists(p):
+    rows += [json.loads(l) for l in open(p) if l.strip()]
 
 CLS = ["post", "pre", "disc", "rep"]
 S = {c: np.zeros((NL, H), np.float64) for c in CLS}

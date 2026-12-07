@@ -13,6 +13,18 @@
 > answers 6/18 and repeats `</think>` 211–491 times per item. The edit is a GSM8K-shaped demo;
 > the flag is the fix.
 
+> **v6 (2026): there is a third fix, and the switch finally has an explanation — see
+> [`v4/README.md`](v4/README.md#the-third-fix-a-budget-that-forces-the-close).**
+> `--reasoning-budget 1024` on the base model scores 10/22 against base's 1/22 (9 wins, 0 losses,
+> exact McNemar p = 0.004) and is statistically indistinguishable from `enable_thinking=False`.
+> It is also bimodal: 11 runs answer in ~1,300 tokens, 11 run to the cap — there is nothing in
+> between. And a teacher-forced probe shows why the row edit is a switch: `</think>` is rank 6 at
+> the first generated token (+16.4 logit) and rank 65,545 by token 50, so ×1.65 wins the first
+> decision and none of the later ones. The 16,000-token cap test also landed: 4/4 of the hardest
+> problems still never close, so the diagnosis is not a token-budget artifact.
+
+> **Next (v4 scripts):** `v4/scripts/eval_budget.py` forces the thinking block closed after N tokens (budget forcing), and with budget -1 it gives a cap sweep. `v4/scripts/ci.py` reports completed-only accuracy with Wilson 95% intervals and `--paired` exact McNemar; `v4/scripts/table22.py` puts every arm on the same 22 items. The full GSM8K test set is in `v4/data/gsm8k_test.jsonl`. The v1 and v2 numbers below predate the strict scoring and are superseded by v4.
+
 Removing the "keep talking" direction from **Qwen3.5-0.8B** by editing weights directly (no training), following the idea in Astra's video (https://youtu.be/1s59NzMI5m0) and their published edit (`RikiyaT/Qwen3.5-0.8B-weight-space-programming`).
 
 The edit is rank-1 on 64 output columns of `mlp.down_proj` in layers 15 and 19 (131,072 weights, ~0.016% of the model):

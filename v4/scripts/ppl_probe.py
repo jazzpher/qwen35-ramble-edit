@@ -11,15 +11,20 @@ usage: python ppl_probe.py <gguf> <label>
 """
 import json, os, re, subprocess, sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RESULTS = os.path.join(ROOT, "v4", "results")
+MODELS = os.environ.get("MODELS", os.path.join(ROOT, "work"))
+
 LAB = sys.argv[2]
 GG = sys.argv[1]
-D = "/root/work/ppl"
+D = os.path.join(ROOT, "work", "ppl")
 os.makedirs(D, exist_ok=True)
 prod_f, ram_f = f"{D}/productive.txt", f"{D}/ramble.txt"
 if not os.path.exists(prod_f):
     from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained("/root/models/qwen35-0.8b")
-    rows = [json.loads(l) for l in open("/root/repo/results/base_gsm8k.jsonl")]
+    tok = AutoTokenizer.from_pretrained(os.path.join(MODELS, "base"))
+    rows = [json.loads(l) for l in open(os.path.join(RESULTS, "base_gsm8k_cap6000.jsonl"))]
     P, R = [], []
     for r in rows:
         g = str(r["gold"]).replace(",", "")
@@ -34,7 +39,7 @@ if not os.path.exists(prod_f):
     open(ram_f, "w").write("\n\n".join(R))
 
 def ppl(f):
-    r = subprocess.run(["/root/llama.cpp/build/bin/llama-perplexity", "-m", GG, "-f", f, "-t", "4",
+    r = subprocess.run([os.environ.get("LLAMA_BIN", "llama-perplexity"), "-m", GG, "-f", f, "-t", "4",
                         "-c", "1024", "--chunks", "3", "-ngl", "0"], capture_output=True, text=True)
     m = re.findall(r"Final estimate: PPL = ([\d.]+)", r.stdout + r.stderr)
     return float(m[-1]) if m else None
@@ -42,6 +47,6 @@ def ppl(f):
 p = ppl(prod_f); q = ppl(ram_f)
 s = {"label": LAB, "ppl_productive": p, "ppl_ramble": q,
      "ratio": round(q / p, 4) if p and q else None}
-os.makedirs("/root/work/results", exist_ok=True)
-json.dump(s, open(f"/root/work/results/ppl_{LAB}.json", "w"), indent=1)
+os.makedirs(RESULTS, exist_ok=True)
+json.dump(s, open(os.path.join(RESULTS, f"ppl_{LAB}.json"), "w"), indent=1)
 print(json.dumps(s))

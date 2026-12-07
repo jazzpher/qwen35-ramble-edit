@@ -1,0 +1,25 @@
+{
+ "n": 22,
+ "correct": 0.455,
+ "completed_correct": 0.455,
+ "hit_cap": 0.5,
+ "kept_going": 0.136,
+ "loop_rate": 0.409,
+ "closed_thinking": 1.0,
+ "mean_tokens": 4748,
+ "tokens_of_correct": [
+  1310,
+  1178,
+  1288,
+  1396,
+  1340,
+  1029,
+  1379,
+  1475,
+  1275,
+  1380
+ ],
+ "label": "base_b1024",
+ "cap": 8192,
+ "minutes": 64.7
+}
