@@ -22,6 +22,11 @@
 > the first generated token (+16.4 logit) and rank 65,545 by token 50, so ×1.65 wins the first
 > decision and none of the later ones. The 16,000-token cap test also landed: 4/4 of the hardest
 > problems still never close, so the diagnosis is not a token-budget artifact.
+>
+> On a two-tool agent loop it behaves, as long as thinking is off: 4/4 prompts, 41–118 tokens,
+> every turn ends in `tool_calls` or `stop`. With thinking on it solves 3/4 and the failure is the
+> same pathology in miniature — an extra tool call, then an empty reply. See
+> [Can you use it as an agent?](v4/README.md#can-you-use-it-as-an-agent).
 
 > **Next (v4 scripts):** `v4/scripts/eval_budget.py` forces the thinking block closed after N tokens (budget forcing), and with budget -1 it gives a cap sweep. `v4/scripts/ci.py` reports completed-only accuracy with Wilson 95% intervals and `--paired` exact McNemar; `v4/scripts/table22.py` puts every arm on the same 22 items. The full GSM8K test set is in `v4/data/gsm8k_test.jsonl`. The v1 and v2 numbers below predate the strict scoring and are superseded by v4.
 

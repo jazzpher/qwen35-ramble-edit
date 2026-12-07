@@ -209,6 +209,40 @@ A matched check with "reason step by step" appended to the same 12 date/logic it
 the two arms on accuracy — `enable_thinking=False` 5/12, `</think>` ×1.65 4/12 — while the loops stay
 (0 vs 292 restarts per item). n = 12, so that accuracy gap is noise; the loop count is not.
 
+## Can you use it as an agent?
+
+An agent loop is where a termination failure is fatal — a turn that never returns is a hung agent,
+not a wrong answer — so the checkpoint was run through a two-tool loop (`get_weather`, `add`), tool
+schema in the template, results fed back verbatim, five-turn limit, `max_tokens` 2,048. Four
+prompts, both thinking modes, `scripts/agentic_probe.py`:
+
+| thinking | prompts solved | turns per prompt | tokens per prompt |
+|---|---|---|---|
+| `enable_thinking=False` | **4/4** | 2, 2, 2, 4 | 41, 50, 94, 118 |
+| `enable_thinking=True` | 3/4 | 2, 2, 2, 5 | 283, 185, 222, 628 |
+
+Both modes terminate. Every turn ends in `tool_calls` or `stop`, the arguments are well-formed
+JSON that matches the schema, and nothing hits the cap. **The rambling does not appear on short
+tool turns at all** — the failure this repo documents needs a prompt that asks for open-ended
+reasoning, not one that asks for a function call. That is the honest scope of the diagnosis: it is
+a property of long-form reasoning turns, not of the checkpoint in every setting.
+
+The single failure is the one to look at. Asked to add 12 + 30 + 47 + 5 one call at a time:
+
+```
+thinking off:  42 -> 89 -> 94        "The total is 94."   4 turns, 118 tokens
+thinking on:   42 -> 52 -> 94 -> 146 (empty reply)        5 turns, 628 tokens
+```
+
+Thinking on lost the accumulator, made one extra call, and stopped with nothing. Same pathology as
+the 6,000-token runs, in miniature: it keeps going past the point where it is done.
+
+So: usable as an agent for short, unambiguous tool turns **with thinking off**, on n = 4 prompts
+that are as easy as agentic tasks get — one to four calls, perfect tool results, no error
+recovery, no ambiguity, no distractors. That is a demonstration that the loop closes, not a
+claim that the model is a competent agent. And it says nothing good about the ×1.65 GGUF, which
+repeats `</think>` 211–491 times per item off-domain: do not put that file in a loop.
+
 ## Cost
 
 Perplexity on productive reasoning text: base 2.083, ×1.4 → 2.097 (+0.7%), ×1.5 → 2.111 (+1.3%),
@@ -257,6 +291,9 @@ python scripts/think_logit_probe.py 4 900
 
 # 9. one table, all arms, same 22 items, strict scoring, paired tests
 python scripts/table22.py
+
+# 10. the agent loop: two tools, five-turn limit, results fed back verbatim
+python scripts/agentic_probe.py 8080 4 2048
 ```
 
 `scripts/summarize.py` pools several result files into one table. `scripts/make_edit.py` is the
