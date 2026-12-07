@@ -10,6 +10,11 @@ env:   NOTHINK=1, QS=<probe.jsonl>
 import json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RESULTS = os.path.join(ROOT, "v4", "results")
+MODELS = os.environ.get("MODELS", os.path.join(ROOT, "work"))
+
 def last_boxed(t):
     out = None; i = 0
     while True:
@@ -73,8 +78,9 @@ if __name__ == "__main__":
     n = int(sys.argv[3]) if len(sys.argv) > 3 else 99
     cap = int(sys.argv[4]) if len(sys.argv) > 4 else 6000
     conc = int(sys.argv[5]) if len(sys.argv) > 5 else 4
-    out = f"/root/work/results/{tag}_probe.jsonl"
-    probs = [json.loads(l) for l in open(os.environ.get("QS", "/root/work/probe.jsonl"))][:n]
+    os.makedirs(RESULTS, exist_ok=True)
+    out = os.path.join(RESULTS, f"{tag}_probe.jsonl")
+    probs = [json.loads(l) for l in open(os.environ.get("QS", os.path.join(RESULTS, "probe.jsonl")))][:n]
     res = [json.loads(l) for l in open(out)] if os.path.exists(out) else []
     done = {r["idx"] for r in res}
     probs = [p for p in probs if p["idx"] not in done]
@@ -87,5 +93,5 @@ if __name__ == "__main__":
                   f'{"OK" if r["correct"] else ("--" if r["correct"] is None else " x")}', flush=True)
     s = summarize(res); s["label"] = tag; s["cap"] = cap
     s["minutes"] = round((time.time() - t0) / 60, 1)
-    json.dump(s, open(f"/root/work/results/{tag}_probe_summary.json", "w"), indent=1)
+    json.dump(s, open(os.path.join(RESULTS, f"{tag}_probe_summary.json"), "w"), indent=1)
     print(json.dumps(s, indent=1))

@@ -50,10 +50,40 @@ def report(rows, label=""):
         print("  cap sweep (completed_correct at cap): " + "  ".join(sweep))
 
 
+def mcnemar(b, c):
+    """Exact McNemar: two-sided binomial on the discordant pairs. b = right only in A,
+    c = right only in B. No scipy."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    k = min(b, c)
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+
+def paired(path_a, path_b):
+    A = {r["idx"]: r for r in (json.loads(l) for l in open(path_a))}
+    B = {r["idx"]: r for r in (json.loads(l) for l in open(path_b))}
+    idx = sorted(set(A) & set(B))
+    if not idx:
+        print(f"paired: no shared idx between {path_a} and {path_b}")
+        return
+    a = [completed_correct(A[i]) for i in idx]
+    b = [completed_correct(B[i]) for i in idx]
+    only_a = sum(x and not y for x, y in zip(a, b))
+    only_b = sum(y and not x for x, y in zip(a, b))
+    p = mcnemar(only_a, only_b)
+    print(f"paired: n={len(idx)}  A={sum(a)}/{len(idx)}  B={sum(b)}/{len(idx)}  "
+          f"only A={only_a}  only B={only_b}  McNemar p={p:.4f}")
+    print(f"  A={path_a}\n  B={path_b}")
+
+
 if __name__ == "__main__":
     # usage: python ci.py <file.jsonl> [...]            one report per file
     #        python ci.py --pool <file.jsonl> [...]     one report over all rows (e.g. several seeds)
     args = sys.argv[1:]
+    if args and args[0] == "--paired":
+        paired(args[1], args[2])
+        sys.exit(0)
     pool = "--pool" in args
     files = [a for a in args if a != "--pool"]
     if pool:

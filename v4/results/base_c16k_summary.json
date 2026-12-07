@@ -1,0 +1,14 @@
+{
+ "n": 4,
+ "correct": 0.0,
+ "completed_correct": 0.0,
+ "hit_cap": 1.0,
+ "kept_going": 0.75,
+ "loop_rate": 0.75,
+ "closed_thinking": 0.0,
+ "mean_tokens": 16000,
+ "tokens_of_correct": [],
+ "label": "base_c16k",
+ "cap": 16000,
+ "minutes": 40.9
+}

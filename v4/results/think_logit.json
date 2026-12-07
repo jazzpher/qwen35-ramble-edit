@@ -1,0 +1,374 @@
+{
+ "base": "/root/pr4/v4/scripts/../../work/base",
+ "edit": "/root/pr4/v4/scripts/../../work/b065",
+ "token": 248069,
+ "scale": 1.65,
+ "traces": [
+  {
+   "tokens": 900,
+   "positions": [
+    {
+     "p": 0,
+     "logit": 16.63,
+     "rank_base": 6,
+     "rank_after": 0,
+     "top_base": "Here"
+    },
+    {
+     "p": 1,
+     "logit": 1.46,
+     "rank_base": 11199,
+     "rank_after": 5863,
+     "top_base": "'s"
+    },
+    {
+     "p": 2,
+     "logit": 0.694,
+     "rank_base": 14118,
+     "rank_after": 10504,
+     "top_base": " my"
+    },
+    {
+     "p": 5,
+     "logit": -0.341,
+     "rank_base": 31383,
+     "rank_after": 35622,
+     "top_base": " that"
+    },
+    {
+     "p": 10,
+     "logit": -4.874,
+     "rank_base": 170650,
+     "rank_after": 237449,
+     "top_base": ":"
+    },
+    {
+     "p": 20,
+     "logit": -3.081,
+     "rank_base": 135148,
+     "rank_after": 204796,
+     "top_base": ":**"
+    },
+    {
+     "p": 50,
+     "logit": -4.858,
+     "rank_base": 239027,
+     "rank_after": 247378,
+     "top_base": ")"
+    },
+    {
+     "p": 100,
+     "logit": 5.688,
+     "rank_base": 1779,
+     "rank_after": 155,
+     "top_base": "\n"
+    },
+    {
+     "p": 200,
+     "logit": 8.407,
+     "rank_base": 189,
+     "rank_after": 18,
+     "top_base": "  "
+    },
+    {
+     "p": 400,
+     "logit": -3.702,
+     "rank_base": 182452,
+     "rank_after": 236133,
+     "top_base": " just"
+    },
+    {
+     "p": 800,
+     "logit": -3.563,
+     "rank_base": 137872,
+     "rank_after": 220641,
+     "top_base": " "
+    }
+   ]
+  },
+  {
+   "tokens": 900,
+   "positions": [
+    {
+     "p": 0,
+     "logit": 16.62,
+     "rank_base": 6,
+     "rank_after": 0,
+     "top_base": "Here"
+    },
+    {
+     "p": 1,
+     "logit": 2.365,
+     "rank_base": 5875,
+     "rank_after": 1999,
+     "top_base": "'s"
+    },
+    {
+     "p": 2,
+     "logit": 0.548,
+     "rank_base": 14694,
+     "rank_after": 11629,
+     "top_base": " my"
+    },
+    {
+     "p": 5,
+     "logit": 0.155,
+     "rank_base": 18300,
+     "rank_after": 17158,
+     "top_base": " for"
+    },
+    {
+     "p": 10,
+     "logit": 3.276,
+     "rank_base": 2459,
+     "rank_after": 502,
+     "top_base": "\n\n"
+    },
+    {
+     "p": 20,
+     "logit": 3.55,
+     "rank_base": 1357,
+     "rank_after": 227,
+     "top_base": "\n"
+    },
+    {
+     "p": 50,
+     "logit": -3.306,
+     "rank_base": 91951,
+     "rank_after": 173284,
+     "top_base": " sheets"
+    },
+    {
+     "p": 100,
+     "logit": 14.815,
+     "rank_base": 5,
+     "rank_after": 2,
+     "top_base": "       "
+    },
+    {
+     "p": 200,
+     "logit": -1.323,
+     "rank_base": 102520,
+     "rank_after": 136464,
+     "top_base": " duration"
+    },
+    {
+     "p": 400,
+     "logit": 16.772,
+     "rank_base": 4,
+     "rank_after": 1,
+     "top_base": "       "
+    },
+    {
+     "p": 800,
+     "logit": -2.136,
+     "rank_base": 103611,
+     "rank_after": 162156,
+     "top_base": " "
+    }
+   ]
+  },
+  {
+   "tokens": 900,
+   "positions": [
+    {
+     "p": 0,
+     "logit": 16.402,
+     "rank_base": 4,
+     "rank_after": 0,
+     "top_base": "Here"
+    },
+    {
+     "p": 1,
+     "logit": 2.235,
+     "rank_base": 6140,
+     "rank_after": 2138,
+     "top_base": "'s"
+    },
+    {
+     "p": 2,
+     "logit": 0.343,
+     "rank_base": 17313,
+     "rank_after": 14945,
+     "top_base": " my"
+    },
+    {
+     "p": 5,
+     "logit": -0.221,
+     "rank_base": 24330,
+     "rank_after": 26603,
+     "top_base": " for"
+    },
+    {
+     "p": 10,
+     "logit": 2.557,
+     "rank_base": 4843,
+     "rank_after": 1323,
+     "top_base": "\n\n"
+    },
+    {
+     "p": 20,
+     "logit": 4.328,
+     "rank_base": 656,
+     "rank_after": 102,
+     "top_base": "\n"
+    },
+    {
+     "p": 50,
+     "logit": 5.526,
+     "rank_base": 8717,
+     "rank_after": 1567,
+     "top_base": "three"
+    },
+    {
+     "p": 100,
+     "logit": 8.451,
+     "rank_base": 148,
+     "rank_after": 25,
+     "top_base": "  "
+    },
+    {
+     "p": 200,
+     "logit": 0.151,
+     "rank_base": 65545,
+     "rank_after": 62319,
+     "top_base": " ="
+    },
+    {
+     "p": 400,
+     "logit": -0.072,
+     "rank_base": 57271,
+     "rank_after": 58532,
+     "top_base": " the"
+    },
+    {
+     "p": 800,
+     "logit": -2.477,
+     "rank_base": 121169,
+     "rank_after": 188515,
+     "top_base": " "
+    }
+   ]
+  },
+  {
+   "tokens": 900,
+   "positions": [
+    {
+     "p": 0,
+     "logit": 15.833,
+     "rank_base": 6,
+     "rank_after": 0,
+     "top_base": "Here"
+    },
+    {
+     "p": 1,
+     "logit": 1.743,
+     "rank_base": 9447,
+     "rank_after": 4205,
+     "top_base": "'s"
+    },
+    {
+     "p": 2,
+     "logit": -0.04,
+     "rank_base": 22671,
+     "rank_after": 23068,
+     "top_base": " a"
+    },
+    {
+     "p": 5,
+     "logit": -0.56,
+     "rank_base": 37789,
+     "rank_after": 45992,
+     "top_base": " that"
+    },
+    {
+     "p": 10,
+     "logit": -3.745,
+     "rank_base": 122708,
+     "rank_after": 206489,
+     "top_base": ":"
+    },
+    {
+     "p": 20,
+     "logit": -2.542,
+     "rank_base": 114890,
+     "rank_after": 178903,
+     "top_base": ":**"
+    },
+    {
+     "p": 50,
+     "logit": 1.27,
+     "rank_base": 47954,
+     "rank_after": 30702,
+     "top_base": "ley"
+    },
+    {
+     "p": 100,
+     "logit": 1.348,
+     "rank_base": 14382,
+     "rank_after": 9424,
+     "top_base": " time"
+    },
+    {
+     "p": 200,
+     "logit": -3.739,
+     "rank_base": 112163,
+     "rank_after": 203907,
+     "top_base": " three"
+    },
+    {
+     "p": 400,
+     "logit": -0.623,
+     "rank_base": 47074,
+     "rank_after": 56480,
+     "top_base": " event"
+    },
+    {
+     "p": 800,
+     "logit": -4.833,
+     "rank_base": 201649,
+     "rank_after": 245136,
+     "top_base": " the"
+    }
+   ]
+  }
+ ],
+ "identity": [
+  {
+   "n": 899,
+   "ratio_mean": 1.64903,
+   "ratio_min": 1.27777,
+   "ratio_max": 1.89508
+  },
+  {
+   "n": 898,
+   "ratio_mean": 1.64867,
+   "ratio_min": 1.37517,
+   "ratio_max": 1.95514
+  },
+  {
+   "n": 899,
+   "ratio_mean": 1.65028,
+   "ratio_min": 1.3979,
+   "ratio_max": 2.03643
+  },
+  {
+   "n": 898,
+   "ratio_mean": 1.64899,
+   "ratio_min": 0.83663,
+   "ratio_max": 2.11198
+  }
+ ],
+ "summary": {
+  "n_traces": 4,
+  "identity_ratio_mean": 1.64924,
+  "identity_ratio_min": 0.83663,
+  "identity_ratio_max": 2.11198,
+  "p0_mean_logit": 16.371,
+  "p0_median_rank": 6,
+  "p0_n_argmax_after": 4,
+  "late_median_rank": 65545,
+  "late_n_argmax_after": 0,
+  "late_n": 20
+ }
+}

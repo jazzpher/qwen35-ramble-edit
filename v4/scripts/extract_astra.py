@@ -20,9 +20,14 @@ usage: python extract_astra.py --astra <dir> --base <dir> --out edit/
 import argparse, json, os, numpy as np, torch
 from safetensors import safe_open
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RESULTS = os.path.join(ROOT, "v4", "results")
+MODELS = os.environ.get("MODELS", os.path.join(ROOT, "work"))
+
 ap = argparse.ArgumentParser()
-ap.add_argument("--astra", default="/root/models/astra")
-ap.add_argument("--base", default="/root/models/qwen35-0.8b")
+ap.add_argument("--astra", default=os.path.join(MODELS, "astra"))
+ap.add_argument("--base", default=os.path.join(MODELS, "base"))
 ap.add_argument("--out", default="edit")
 ap.add_argument("--layers", default="15,19")
 a = ap.parse_args()

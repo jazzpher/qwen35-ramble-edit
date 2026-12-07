@@ -14,6 +14,11 @@ usage: python make_edit.py <u.npz> <prefix> <out_dir> --alpha 1.0 --layers 8-22 
 """
 import argparse, json, os, shutil, struct, numpy as np
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+RESULTS = os.path.join(ROOT, "v4", "results")
+MODELS = os.environ.get("MODELS", os.path.join(ROOT, "work"))
+
 ap = argparse.ArgumentParser()
 ap.add_argument("npz"); ap.add_argument("prefix"); ap.add_argument("out")
 ap.add_argument("--alpha", type=float, default=1.0)
@@ -21,7 +26,7 @@ ap.add_argument("--layers", default="0-23")
 ap.add_argument("--mode", default="ablate", choices=["ablate", "amplify"])
 ap.add_argument("--k", type=int, default=0)
 ap.add_argument("--target", default="down")
-ap.add_argument("--base", default="/root/models/qwen35-0.8b")
+ap.add_argument("--base", default=os.path.join(MODELS, "base"))
 ap.add_argument("--extra", action="append", default=[], help="npz:prefix[:alpha] applied after the first edit")
 ap.add_argument("--boost_token", type=int, default=0)
 ap.add_argument("--beta", type=float, default=0.0)

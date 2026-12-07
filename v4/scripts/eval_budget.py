@@ -27,6 +27,23 @@ SAMPLING = {"temperature": 0.6, "top_p": 0.95, "top_k": 20,
             "presence_penalty": float(os.environ.get("PP", "1.5")), "seed": int(os.environ.get("SEED", "0"))}
 
 
+def n_pred(r):
+    """tokens_predicted has been in the /completion response for years but is not in the current
+    response table; predicted_n and the token list are. Assert once that they agree."""
+    if "tokens_predicted" in r:
+        return r["tokens_predicted"]
+    return r.get("timings", {}).get("predicted_n", 0) or len(r.get("tokens") or [])
+
+
+def stop_kind(r):
+    """'word' = a stop string matched (the model closed its own block), 'limit' = n_predict,
+    'eos' = end of generation. Older builds omit stop_type."""
+    st = r.get("stop_type")
+    if st:
+        return st
+    return "limit" if n_pred(r) >= r.get("n_predict", 0) else "eos"
+
+
 def post(port, path, body):
     req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
@@ -54,16 +71,16 @@ def run_one(p, port, cap, budget):
     prompt = prompt_for(port, p["question"])
     limit = cap if budget < 0 else min(budget, cap)
     r1 = post(port, "/completion", {**SAMPLING, "prompt": prompt, "n_predict": limit, "stop": ["</think>"]})
-    used, reasoning = r1["tokens_predicted"], r1["content"]
-    closed_by_model = r1["stop_type"] == "word"
+    used, reasoning = n_pred(r1), r1["content"]
+    closed_by_model = stop_kind(r1) == "word"
     forced = not closed_by_model
     answer, finish, total = "", "length", used
     if used < cap:
         cont = prompt + reasoning + ("</think>\n\n" if closed_by_model else FORCE)
         r2 = post(port, "/completion", {**SAMPLING, "prompt": cont, "n_predict": cap - used})
         answer = r2["content"]
-        total = used + r2["tokens_predicted"]
-        finish = "length" if r2["stop_type"] == "limit" else "stop"
+        total = used + n_pred(r2)
+        finish = "length" if stop_kind(r2) == "limit" else "stop"
     b = last_boxed(answer)
     v = num(b)
     ok = v is not None and abs(v - float(p["gold"])) < 1e-6
@@ -72,10 +89,24 @@ def run_one(p, port, cap, budget):
             "tokens": total, "think_tokens": used, "reasoning": reasoning, "answer_text": answer}
 
 
+def check_fields(port):
+    """One real request, then assert the three token-count sources agree."""
+    prompt = prompt_for(port, "What is 2+2?")
+    r = post(port, "/completion", {**SAMPLING, "prompt": prompt, "n_predict": 16})
+    a, b, c = r.get("tokens_predicted"), r.get("timings", {}).get("predicted_n"), len(r.get("tokens") or [])
+    present = [x for x in (a, b, c) if x]
+    assert present and len(set(present)) == 1, \
+        f"token count sources disagree: tokens_predicted={a} predicted_n={b} len(tokens)={c}"
+    assert stop_kind(r) in ("limit", "eos", "word"), stop_kind(r)
+    print(f"field check ok: {n_pred(r)} tokens (predicted_n={b}, tokens[]={c}), stop_type={stop_kind(r)!r}")
+
+
 if __name__ == "__main__":
     label, port = sys.argv[1], int(sys.argv[2])
     n, cap, budget = int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5])
     conc = int(sys.argv[6]) if len(sys.argv) > 6 else 4
+    if os.environ.get("CHECK") == "1":
+        check_fields(port)
     probs = load(os.environ.get("QS", DEFAULT_QS))
     random.Random(0).shuffle(probs)
     probs = probs[:n]

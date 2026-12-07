@@ -1,7 +1,10 @@
-import json, os, re, subprocess, sys, time, urllib.request
+import json, os, random, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 SUFFIX = "\nPlease reason step by step, and put your final answer within \\boxed{}."
+HERE = os.path.dirname(os.path.abspath(__file__))
+RESULTS = os.path.join(HERE, "..", "results")
+DEFAULT_QS = os.path.join(HERE, "..", "data", "gsm8k_test.jsonl")
 
 def last_boxed(t):
     out = None; i = 0
@@ -41,7 +44,8 @@ def has_gold(text, gold):
 
 def run_one(p, port, cap):
     body = {"messages": [{"role": "user", "content": p["question"] + SUFFIX}], "max_tokens": cap,
-            "temperature": 0.6, "top_p": 0.95, "top_k": 20, "presence_penalty": float(os.environ.get("PP","1.5")), "seed": 0,
+            "temperature": 0.6, "top_p": 0.95, "top_k": 20, "presence_penalty": float(os.environ.get("PP","1.5")),
+            "seed": int(os.environ.get("SEED", "0")),
             "chat_template_kwargs": {"enable_thinking": os.environ.get("NOTHINK","0") != "1"}}
     req = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions",
                                  json.dumps(body).encode(), {"Content-Type": "application/json"})
@@ -53,6 +57,8 @@ def run_one(p, port, cap):
     ok = v is not None and abs(v - float(p["gold"])) < 1e-6
     return {**p, "pred": b, "correct": ok, "finish": r["choices"][0]["finish_reason"],
             "tokens": r["usage"]["completion_tokens"], "sec": round(time.time() - t, 1),
+            "cap": cap, "budget": int(os.environ.get("BUDGET", "-1")),
+            "forced": int(os.environ.get("BUDGET", "-1")) >= 0,
             "answer_text": ans, "reasoning": reas}
 
 def summarize(rs):
@@ -75,9 +81,11 @@ if __name__ == "__main__":
     n = int(sys.argv[3]) if len(sys.argv) > 3 else 12
     cap = int(sys.argv[4]) if len(sys.argv) > 4 else 6000
     conc = int(sys.argv[5]) if len(sys.argv) > 5 else 4
-    out = f"/root/work/results/{tag}_gsm8k.jsonl"
-    os.makedirs("/root/work/results", exist_ok=True)
-    probs = [json.loads(l) for l in open(os.environ.get("QS", "/root/work/test12.jsonl"))][:n]
+    os.makedirs(RESULTS, exist_ok=True)
+    out = os.path.join(RESULTS, f"{tag}_gsm8k.jsonl")
+    probs = [json.loads(l) for l in open(os.environ.get("QS", DEFAULT_QS))]
+    random.Random(0).shuffle(probs)   # same shuffle as eval_budget.py: a given n is the same problems
+    probs = probs[:n]
     res = [json.loads(l) for l in open(out)] if os.path.exists(out) else []
     done = {r["idx"] for r in res}
     probs = [p for p in probs if p["idx"] not in done]
@@ -88,5 +96,5 @@ if __name__ == "__main__":
             print(r["idx"], r["finish"], r["tokens"], "OK" if r["correct"] else "x", flush=True)
     s = summarize(res); s["label"] = tag; s["cap"] = cap
     s["minutes"] = round((time.time() - t0) / 60, 1)
-    json.dump(s, open(f"/root/work/results/{tag}_summary.json", "w"), indent=1)
+    json.dump(s, open(os.path.join(RESULTS, f"{tag}_summary.json"), "w"), indent=1)
     print(json.dumps(s))

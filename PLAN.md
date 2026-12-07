@@ -5,6 +5,19 @@ shell, a llama.cpp build and the model weights can run it top to bottom without 
 re-derive any of it. Every experiment names its commands, its output file and the result
 that decides what to write afterwards.
 
+## Status
+
+| task | state | result |
+|---|---|---|
+| 0.4 fix the two scripts | **done** | token counts read from three sources + `CHECK=1` assertion; repo paths; `budget`/`forced` per row; `ci.py --paired` |
+| 1 32k cap test | **partial** | 4 problems (the ones that capped at 6,000) at 16,000: **4/4 still hit the cap, 0 closed**. Not a token-budget artifact. |
+| 2 budget forcing | **done at 1024** | **10/22** vs base 1/22, 9 wins 0 losses, p = 0.004; indistinguishable from `enable_thinking=False` (p = 0.69). Bimodal: 11 short, 11 at the cap. |
+| 3 200 items, 3 seeds | **not run** | the box has 4 CPUs (`cpu.max` = 400%), not the 32 `nproc` reports. ~1.8M tokens ≈ 20 h. |
+| 4.1 logit probe | **done** | logit ratio 1.6492 (pure output-side multiply); rank of `</think>` is 6 at token 0 and 65,545 by token 50, so ×1.65 flips the first and none of the rest. |
+| 4.2 prompt-side check | **superseded** | 4.1 shows the hidden states are identical on prompts without `</think>`, so the input side cannot be doing work there. |
+| 4.3 untied variant | **not needed** | the edit is provably output-side; untying would only change prompts that already contain the token. |
+| 5 rewrite | **done for 1, 2, 4.1** | task 3 is the only open item and it is a compute question, not a design question. |
+
 Read `v4/README.md` first. The short version of where the repo stands:
 
 * The Astra-style rank-1 direction edit does not fix the rambling. Measured, documented,
