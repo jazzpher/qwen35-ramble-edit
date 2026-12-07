@@ -13,6 +13,8 @@
 > answers 6/18 and repeats `</think>` 211–491 times per item. The edit is a GSM8K-shaped demo;
 > the flag is the fix.
 
+> **Next (v4 scripts, not yet run):** `v4/scripts/eval_budget.py` forces the thinking block closed after N tokens (budget forcing), and with budget -1 it gives a cap sweep. `v4/scripts/ci.py` reports completed-only accuracy with Wilson 95% intervals. The full GSM8K test set is in `v4/data/gsm8k_test.jsonl`. The v1 and v2 numbers below predate the strict scoring and are superseded by v4.
+
 Removing the "keep talking" direction from **Qwen3.5-0.8B** by editing weights directly (no training), following the idea in Astra's video (https://youtu.be/1s59NzMI5m0) and their published edit (`RikiyaT/Qwen3.5-0.8B-weight-space-programming`).
 
 The edit is rank-1 on 64 output columns of `mlp.down_proj` in layers 15 and 19 (131,072 weights, ~0.016% of the model):

@@ -49,7 +49,7 @@ def run_one(p, port, cap):
     r = json.load(urllib.request.urlopen(req, timeout=7200))
     m = r["choices"][0]["message"]
     reas = m.get("reasoning_content") or ""; ans = m.get("content") or ""
-    b = last_boxed(ans) or last_boxed(reas); v = num(b)
+    b = last_boxed(ans); v = num(b)  # strict: only a box in the answer counts
     ok = v is not None and abs(v - float(p["gold"])) < 1e-6
     return {**p, "pred": b, "correct": ok, "finish": r["choices"][0]["finish_reason"],
             "tokens": r["usage"]["completion_tokens"], "sec": round(time.time() - t, 1),
